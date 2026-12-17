@@ -328,7 +328,7 @@ function viewBilan(c){
   <div class="kpis"><div class="kpi"><b>${eur(c.total)}</b><span>Total partagé</span></div>
     <div class="kpi"><b>${c.people}</b><span>Personnes</span></div>
     <div class="kpi"><b>${c.people?eur(c.total/c.people):eur(0)}</b><span>Moy. / pers.</span></div></div>
-  <div class="card"><h2>Qui doit quoi</h2><div class="mut" style="margin-bottom:4px">Vert : on lui doit de l'argent. Rouge : il doit en verser.</div>${rows}</div>
+  <div class="card"><h2>Qui doit quoi</h2><div class="mut" style="margin-bottom:4px">Vert : on te doit de l'argent. Rouge : tu dois verser dans le pot commun.</div>${rows}</div>
   <div class="card"><h2>Détail par poste</h2>
     <table class="pool"><tr><th></th><th>Dépensé</th><th>Parts</th><th>Par part</th></tr>
     ${prow("Bouffe",P.food)}${prow("Soft",P.soft)}${prow("Alcool",P.alcool)}${prow("Divers",P.divers)}</table>
