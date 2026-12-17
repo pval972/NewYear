@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Réveillon 2027</title>
 <style>
-:root{--gap:56px;--bg:#f2f2f7;--card:#ffffff;--fill:#f2f2f7;--line:rgba(60,60,67,.14);--text:#1d1d1f;--mut:#86868b;--blue:#0071e3;--ok:#248a3d;--bad:#d70015;--warn:#c93400;--r:14px}
+:root{--gap:0px;--bg:#f2f2f7;--card:#ffffff;--fill:#f2f2f7;--line:rgba(60,60,67,.14);--text:#1d1d1f;--mut:#86868b;--blue:#0071e3;--ok:#248a3d;--bad:#d70015;--warn:#c93400;--r:14px}
 @media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fill:#2c2c2e;--line:rgba(235,235,245,.16);--text:#f5f5f7;--mut:#98989d;--blue:#2997ff;--ok:#30d158;--bad:#ff453a;--warn:#ff9f0a}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);min-height:100vh;padding-bottom:calc(84px + var(--gap) + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased;line-height:1.35}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased;line-height:1.35}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 h1,h2,h3{margin:0}
 header.top{padding:calc(26px + env(safe-area-inset-top)) 4px 10px}
@@ -56,8 +56,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 .kpi span{font-size:12px;color:var(--mut)}
 .bal{font-weight:600;font-variant-numeric:tabular-nums}
 .pos{color:var(--ok)}.neg{color:var(--bad)}
-.gap{position:fixed;left:0;right:0;bottom:0;height:calc(var(--gap) + env(safe-area-inset-bottom));background:var(--bg);z-index:4}
-.bar{position:fixed;left:0;right:0;bottom:calc(var(--gap) + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);padding:6px 8px;display:flex;justify-content:center;z-index:5}
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}
 .bar .in{display:flex;width:100%;max-width:560px}
 .bar button{flex:1;background:none;color:var(--mut);padding:6px 4px;font-size:11px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px}
 .bar button svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -66,8 +65,8 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 .gate header.top{text-align:center}
 .err{color:var(--bad);font-size:14px;margin-top:10px;min-height:20px;text-align:center}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet .box{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:560px;padding:20px 16px calc(18px + var(--gap) + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
-.toast{position:fixed;left:50%;bottom:calc(96px + var(--gap) + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(29,29,31,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:500;z-index:30}
+.sheet .box{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:560px;padding:20px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(29,29,31,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:500;z-index:30}
 .grp h3{font-size:13px;font-weight:500;margin:0 0 4px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
 .chk{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:15px}
 .chk input{width:22px;height:22px;accent-color:var(--blue)}
@@ -87,7 +86,6 @@ table.pool tr+tr td{border-top:1px solid var(--line)}
 <body>
 <div id="demo" class="demo" hidden>Mode démo : les données restent sur cet appareil.</div>
 <div id="app"></div>
-<div class="gap"></div>
 <div id="sheet"></div>
 <div id="toast"></div>
 
@@ -106,9 +104,8 @@ const CATS = [
   {k:"Divers", e:"🎉", ph:"ex. Glaçons, bougies, déco"}
 ];
 const POTS = {
-  cagnotte:{t:"Team pot commun",  s:"Je bois, je partage les frais et les bouteilles."},
-  cave:    {t:"Team perso",       s:"Je bois, mais je gère mon propre stock."},
-  sobre:   {t:"Team sans alcool", s:"Je ne bois pas."}
+  cagnotte:{t:"Je participe au pot commun alcool", s:"Je bois, je partage les frais et les bouteilles."},
+  sobre:   {t:"Je ne participe pas au pot commun",  s:"Je suis sobre ou j'apporte mes propres boissons."}
 };
 const DEMO = !CFG.SUPABASE_URL;
 const eur = n => new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(n||0);
@@ -179,19 +176,19 @@ const API = {
 
 /* ============ CALCUL DES COMPTES ============ */
 function compute(guests,items){
-  const shared = items.filter(i=>!i.solo);
+  const shared = items;
   const pools = {food:{total:0,parts:0,price:0},divers:{total:0,parts:0,price:0},soft:{total:0,parts:0,price:0},alcool:{total:0,parts:0,price:0}};
   const poolOf = c => c==="Alcool"?"alcool":c==="Soft"?"soft":c==="Divers"?"divers":"food";
   shared.forEach(i=>{ pools[poolOf(i.category)].total += Number(i.amount)||0; });
   const sum = arr => arr.reduce((a,g)=>a+pt(g),0);
   pools.food.parts   = sum(guests);
   pools.divers.parts = pools.food.parts;
-  pools.soft.parts   = sum(guests.filter(g=>g.pot!=="cave"));
+  pools.soft.parts   = pools.food.parts;
   pools.alcool.parts = sum(guests.filter(g=>g.pot==="cagnotte"));
   Object.values(pools).forEach(p=>{ p.price = p.parts ? p.total/p.parts : 0; });
   const rows = guests.map(g=>{
     const advanced = shared.filter(i=>i.guest_id===g.id).reduce((s,i)=>s+(Number(i.amount)||0),0);
-    const due = pt(g)*(pools.food.price + pools.divers.price + (g.pot!=="cave"?pools.soft.price:0) + (g.pot==="cagnotte"?pools.alcool.price:0));
+    const due = pt(g)*(pools.food.price + pools.divers.price + pools.soft.price + (g.pot==="cagnotte"?pools.alcool.price:0));
     return {g,advanced,due,bal:advanced-due};
   });
   const total = pools.food.total+pools.divers.total+pools.soft.total+pools.alcool.total;
@@ -298,7 +295,7 @@ function viewMe(c){
 function itemRow(i,editable,who){
   const c = catOf(i.category);
   return `<div class="item">
-    <div class="tx"><b>${esc(i.label)}</b><span class="mut">${esc(who||c.k)}${i.solo?" · pour moi seul(e)":""}</span></div>
+    <div class="tx"><b>${esc(i.label)}</b><span class="mut">${esc(who||c.k)}</span></div>
     <div class="am">${eur(i.amount)}</div>
     ${editable?`<button class="link" data-edit="${i.id}">Modifier</button>`:""}</div>`;
 }
@@ -334,15 +331,15 @@ function viewBilan(c){
   <div class="card"><h2>Qui doit quoi</h2><div class="mut" style="margin-bottom:4px">Vert : on lui doit de l'argent. Rouge : il doit en verser.</div>${rows}</div>
   <div class="card"><h2>Détail par poste</h2>
     <table class="pool"><tr><th></th><th>Dépensé</th><th>Parts</th><th>Par part</th></tr>
-    ${prow("Bouffe",P.food)}${prow("Divers",P.divers)}${prow("Soft",P.soft)}${prow("Alcool",P.alcool)}</table>
-    <p class="mut" style="margin:12px 0 0;line-height:1.5">Chaque personne compte pour une part (deux pour un couple). Bouffe et divers : tout le monde. Soft : tous sauf la Team perso. Alcool : uniquement la Team pot commun. Les achats « pour moi seul(e) » ne sont pas répartis.</p></div>`;
+    ${prow("Bouffe",P.food)}${prow("Soft",P.soft)}${prow("Alcool",P.alcool)}${prow("Divers",P.divers)}</table>
+    <p class="mut" style="margin:12px 0 0;line-height:1.5">Chaque personne compte pour une part (deux pour un couple). Bouffe, soft et divers : tout le monde. Alcool : uniquement ceux du pot commun. Si tu apportes tes propres boissons, ne les saisis pas.</p></div>`;
 }
 
 /* ============ FORMULAIRE D'AJOUT / MODIFICATION ============ */
 let FORM=null;
 function openForm(item){
-  FORM = item ? {id:item.id,category:item.category,label:item.label,amount:String(item.amount).replace(".",","),solo:!!item.solo}
-              : {id:null,category:"Bouffe",label:"",amount:"",solo:false};
+  FORM = item ? {id:item.id,category:item.category,label:item.label,amount:String(item.amount).replace(".",",")}
+              : {id:null,category:"Bouffe",label:"",amount:""};
   drawForm();
 }
 function drawForm(){
@@ -355,7 +352,6 @@ function drawForm(){
     <input id="fl" type="text" maxlength="80" placeholder="${esc(cat.ph)}" value="${esc(FORM.label)}">
     <label class="f" for="fa">Montant dépensé (€)</label>
     <input id="fa" type="text" inputmode="decimal" placeholder="0,00" value="${esc(FORM.amount)}">
-    <label class="chk"><input id="fs" type="checkbox" ${FORM.solo?"checked":""}> C'est pour moi tout seul(e), à ne pas répartir</label>
     <div style="height:16px"></div>
     <button class="btn" data-act="saveitem">Enregistrer</button>
     <div style="height:8px"></div>
@@ -363,13 +359,17 @@ function drawForm(){
   </div></div>`;
 }
 function readForm(){
-  FORM.label=$("fl").value; FORM.amount=$("fa").value; FORM.solo=$("fs").checked;
+  FORM.label=$("fl").value; FORM.amount=$("fa").value;
 }
 function closeForm(){ FORM=null; $("sheet").innerHTML=""; }
 
 /* ============ ÉVÉNEMENTS ============ */
+let BUSY = false;   // anti double-clic : une seule écriture à la fois
+const WRITES = ["saveitem","addname","delitem","delguest"];
 document.addEventListener("click", async ev=>{
   const t = ev.target.closest("[data-act],[data-tab],[data-pot],[data-edit],[data-fcat],[data-parts]"); if(!t) return;
+  const isWrite = WRITES.includes(t.dataset.act);
+  if(isWrite){ if(BUSY) return; BUSY = true; t.disabled = true; }
   try{
     if(t.dataset.tab){ S.tab=t.dataset.tab; render(); window.scrollTo(0,0); return; }
     if(t.dataset.fcat){ readForm(); FORM.category=t.dataset.fcat; drawForm(); return; }
@@ -408,13 +408,15 @@ document.addEventListener("click", async ev=>{
         const label=FORM.label.trim(); const amount=parseFloat(FORM.amount.replace(",","."))||0;
         if(!label){ toast("Dis-nous ce que tu ramènes"); break; }
         if(amount<0){ toast("Montant invalide"); break; }
-        await API.saveItem({id:FORM.id,guest_id:S.me,category:FORM.category,label,amount:Math.round(amount*100)/100,solo:FORM.solo});
+        await API.saveItem({id:FORM.id,guest_id:S.me,category:FORM.category,label,amount:Math.round(amount*100)/100,solo:false});
         closeForm(); toast("Enregistré"); await refresh(); break;
       }
       case "delitem": if(confirm("Supprimer cette ligne ?")){ await API.delItem(FORM.id); closeForm(); toast("Supprimé"); await refresh(); } break;
     }
   }catch(e){
     if(e.message==="bad_password") logout(); else toast("Oups, l'enregistrement a échoué.");
+  }finally{
+    if(isWrite){ BUSY = false; t.disabled = false; }
   }
 });
 
